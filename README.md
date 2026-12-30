@@ -1,4 +1,4 @@
-# COMMANDER
+# COMMANDER FLEET
 
 A Windows desktop utility suite built with .NET 10 / WPF. All apps share the
 Commander visual identity (Dark Blue default theme, Consolas, square corners)
