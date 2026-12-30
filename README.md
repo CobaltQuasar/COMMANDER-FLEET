@@ -17,6 +17,7 @@ Copyright (c) 2026 Cobalt. All rights reserved. Proprietary; see [LICENSE](LICEN
 | **Calc Commander** | Tray popup calculator with tape | Alt+C |
 | **Clip Commander** | Clipboard history (text + images) | Alt+V |
 | **View Commander** | Image viewer: zoom/pan, rotate, flip, slideshow, copy/save-as | Alt+P |
+| **Remote Commander** | Front end for Windows Remote Desktop (mstsc profiles/quick connect) | Alt+R |
 | **Krypt Commander** | Local encrypted notes/password vault | Alt+X |
 
 ## Requirements
@@ -41,6 +42,7 @@ src/
   CalcCommander/
   ClipCommander/
   ViewCommander/
+  RemoteCommander/
   KryptCommander/
 dist/
   <App>/              published exe (ignored by git) + REQUIREMENTS.txt / notices
@@ -88,6 +90,7 @@ executable.
 - Calc Commander: `%APPDATA%\CalcCommander`
 - Clip Commander: `%APPDATA%\ClipCommander`
 - View Commander: `%APPDATA%\ViewCommander`
+- Remote Commander: `%APPDATA%\RemoteCommander`
 - Krypt Commander: `%APPDATA%\KryptCommander`
 
 ## Krypt Commander notice

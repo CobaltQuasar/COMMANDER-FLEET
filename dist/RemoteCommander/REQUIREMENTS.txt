@@ -1,0 +1,86 @@
+REMOTE COMMANDER - REQUIREMENTS
+===============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit) with Remote Desktop client
+  (mstsc.exe) installed. Windows Home supports outbound Remote Desktop
+  connections; the remote computer must run an edition that allows inbound
+  Remote Desktop (for example Windows Pro/Enterprise) and have it enabled.
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- No third-party libraries are used.
+
+WHAT IT IS
+- Remote Commander is a front end / profile manager for the built-in Windows
+  Remote Desktop client (mstsc.exe). It saves connection profiles, writes one
+  .rdp file per profile, and launches mstsc.exe with that file.
+- It is NOT a Remote Desktop client itself, does not speak the RDP protocol,
+  and cannot connect to a computer by itself.
+
+CREDENTIALS / SECURITY
+- Remote Commander never asks for or stores passwords.
+- If you typed a password into Windows Remote Desktop and ticked
+  "Remember me", Windows saves it in Windows Credential Manager and mstsc
+  uses it automatically. Otherwise mstsc prompts you when connecting.
+- Generated .rdp files contain host, port, username, domain, and display /
+  redirection options only — no passwords.
+- Profile passwords for other services belong in Krypt Commander, not here.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1280 x 720 or larger display recommended.
+- Less than 5 MB free disk space (plus whatever profiles/.rdp files you save).
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\RemoteCommander for profiles, settings, and the
+  generated .rdp files.
+- Network access is used only by mstsc.exe when you connect.
+
+USAGE
+- No installation required. Run RemoteCommander.exe.
+- Closing the window (or Esc) hides it to the system tray; use the tray icon
+  or the hotkey to bring it back. Right-click the tray icon to Exit.
+- Default global hotkey: Alt+R shows or hides Remote Commander.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+
+CONNECTIONS
+- NEW (Ctrl+N): create a saved connection. Name it, enter the host name or IP
+  and port (default 3389), optionally a user name and domain, then choose
+  full screen or a windowed size, audio routing, and redirection options.
+- CONNECT (Enter, or double-click a row): launch Windows Remote Desktop for
+  the selected connection. Credentials come from Windows Credential Manager
+  or an mstsc prompt — never from Remote Commander.
+- QUICK box: type a host or IP (optionally host:port) and press Enter to
+  connect once without saving a profile.
+- EDIT (F2), DUPLICATE (Ctrl+D), DELETE (Del, with confirmation).
+- IMPORT .RDP (Ctrl+O): import an existing .rdp file as a saved connection.
+  You can also drop .rdp files, or a folder full of them, onto the window.
+- MSTSC button: open the plain built-in Remote Desktop app with no file.
+- OPEN RDP FOLDER: open %APPDATA%\RemoteCommander\Connections.
+- F5 reloads connections.json from disk and regenerates the .rdp files.
+
+KEYBOARD
+- Enter            : connect selected (or quick-connect when QUICK has focus)
+- F2               : edit selected connection
+- Ctrl+N / Ctrl+O  : new / import .rdp
+- Ctrl+D           : duplicate selected connection
+- Del              : delete selected connection (with confirmation)
+- Ctrl+Q           : jump to the QUICK box
+- Ctrl+Enter/Ctrl+S: save while the editor is open
+- F5               : reload profiles from disk
+- F12              : settings (theme, Start with Windows, global hotkey)
+- F1               : help
+- Esc              : cancel editor/settings, or hide to tray
+
+DATA
+- Profiles:  %APPDATA%\RemoteCommander\connections.json
+- .rdp files: %APPDATA%\RemoteCommander\Connections\*.rdp (generated)
+- Settings:  %APPDATA%\RemoteCommander\settings.json

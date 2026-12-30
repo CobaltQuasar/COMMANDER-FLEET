@@ -7,6 +7,7 @@ param(
         "CalcCommander",
         "ClipCommander",
         "ViewCommander",
+        "RemoteCommander",
         "KryptCommander"
     )
 )

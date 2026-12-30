@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>RemoteCommander</AssemblyName>
+    <RootNamespace>RemoteCommander</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>Remote Commander</Product>
+    <AssemblyTitle>Remote Commander</AssemblyTitle>
+    <ApplicationIcon>RemoteCommander.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="RemoteCommander.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommanderCore\CommanderCore.csproj" />
+  </ItemGroup>
+
+</Project>
