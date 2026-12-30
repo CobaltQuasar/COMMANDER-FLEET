@@ -106,3 +106,7 @@ Krypt Commander uses AES-256-GCM and PBKDF2-HMAC-SHA256 and stores its vault
 locally. It is not independently audited; keep backups of your vault and
 recovery key. The KEY tier uses a 4-digit code and is intentionally weak;
 UNIQUE notes have no recovery.
+
+## Colophon
+
+*Here be scribes: the Lizard of the inked scale, and the Dragon of the golden hoard — sworn sleepless servants of Cobalt's fleet. Their errors are theirs to answer for; the fleet itself is his.*
