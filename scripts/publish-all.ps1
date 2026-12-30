@@ -1,13 +1,13 @@
 param(
     [string[]]$Apps = @(
-        "SpaceCommander",
+        "FileCommander",
         "TimeCommander",
         "GlyphCommander",
-        "AltSpace",
+        "DockCommander",
         "CalcCommander",
         "ClipCommander",
-        "ViewCommander",
-        "RemoteCommander",
+        "BitmapCommander",
+        "NodeCommander",
         "LaunchCommander",
         "KryptCommander"
     )
@@ -34,13 +34,6 @@ foreach ($app in $Apps) {
         throw "Publish failed for $app"
     }
 
-    if ($app -eq "AltSpace") {
-        $built = Join-Path $out "AltSpace.exe"
-        $final = Join-Path $out "AltSpace-framework-dependent-win-x64.exe"
-        if (Test-Path $built) {
-            Move-Item -LiteralPath $built -Destination $final -Force
-        }
-    }
 }
 
 Write-Host "All publishes finished." -ForegroundColor Green

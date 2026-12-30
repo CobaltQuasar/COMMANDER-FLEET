@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>NodeCommander</AssemblyName>
+    <RootNamespace>NodeCommander</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>Node Commander</Product>
+    <AssemblyTitle>Node Commander</AssemblyTitle>
+    <ApplicationIcon>NodeCommander.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="NodeCommander.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommanderCore\CommanderCore.csproj" />
+  </ItemGroup>
+
+</Project>

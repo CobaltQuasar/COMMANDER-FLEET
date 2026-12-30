@@ -606,7 +606,7 @@ namespace LaunchCommander
                 "- SHOW (app running): focuses its window, or re-invokes the\n" +
                 "  app so tray-resident apps (Calc, Clip, ...) pop up.\n" +
                 "- Double-click a row does the same thing.\n" +
-                "- Command line: LaunchCommander.exe SpaceCommander\n" +
+                "- Command line: LaunchCommander.exe FileCommander\n" +
                 "  opens this window and launches/shows that app.\n\n" +
                 "WHERE THE APPS ARE FOUND\n" +
                 "- Next to this exe in the repo publish layout:\n" +

@@ -10,14 +10,14 @@ Copyright (c) 2026 Cobalt. All rights reserved. Proprietary; see [LICENSE](LICEN
 
 | App | What it does | Default hotkey |
 |---|---|---|
-| **Space Commander** | Dual-pane file manager | Alt+S |
+| **File Commander** | Dual-pane file manager | Alt+S |
 | **Time Commander** | Alarms, events, calendar, clock | Alt+T |
 | **Glyph Commander** | Tabbed text editor with syntax highlighting | Alt+G |
-| **AltSpace** | Tile launcher | Alt+Space |
+| **Dock Commander** | Tile launcher | Alt+Space |
 | **Calc Commander** | Tray popup calculator with tape | Alt+C |
 | **Clip Commander** | Clipboard history (text + images) | Alt+V |
-| **View Commander** | Image viewer: zoom/pan, rotate, flip, slideshow, copy/save-as | Alt+P |
-| **Remote Commander** | Front end for Windows Remote Desktop (mstsc profiles/quick connect) | Alt+R |
+| **Bitmap Commander** | Image viewer: zoom/pan, rotate, flip, slideshow, copy/save-as | Alt+P |
+| **Node Commander** | Front end for Windows Remote Desktop (mstsc profiles/quick connect) | Alt+R |
 | **Launch Commander** | Tray launcher listing all Commander apps (launch/show) | Alt+L |
 | **Krypt Commander** | Local encrypted notes/password vault | Alt+X |
 
@@ -36,14 +36,14 @@ Copyright (c) 2026 Cobalt. All rights reserved. Proprietary; see [LICENSE](LICEN
 ```text
 src/
   CommanderCore/      shared themes, dialogs, form helpers, startup manager
-  SpaceCommander/
+  FileCommander/
   TimeCommander/
   GlyphCommander/
-  AltSpace/
+  DockCommander/
   CalcCommander/
   ClipCommander/
-  ViewCommander/
-  RemoteCommander/
+  BitmapCommander/
+  NodeCommander/
   LaunchCommander/
   KryptCommander/
 dist/
@@ -88,14 +88,14 @@ executable.
 
 ## Data locations
 
-- Space Commander: `%APPDATA%\SpaceCommander`
+- File Commander: `%APPDATA%\FileCommander`
 - Time Commander: `%APPDATA%\TimeCommander`
 - Glyph Commander: `%APPDATA%\GlyphCommander`
-- AltSpace: `%LocalAppData%\AltSpace`
+- Dock Commander: `%LocalAppData%\DockCommander`
 - Calc Commander: `%APPDATA%\CalcCommander`
 - Clip Commander: `%APPDATA%\ClipCommander`
-- View Commander: `%APPDATA%\ViewCommander`
-- Remote Commander: `%APPDATA%\RemoteCommander`
+- Bitmap Commander: `%APPDATA%\BitmapCommander`
+- Node Commander: `%APPDATA%\NodeCommander`
 - Launch Commander: `%APPDATA%\LaunchCommander`
 - Krypt Commander: `%APPDATA%\KryptCommander`
 - Shared theme (all apps): `%APPDATA%\Commander\theme.json`

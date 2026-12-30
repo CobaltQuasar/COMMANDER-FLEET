@@ -40,13 +40,13 @@ namespace LaunchCommander
         {
             new()
             {
-                Id = "SpaceCommander",
-                DisplayName = "Space Commander",
+                Id = "FileCommander",
+                DisplayName = "File Commander",
                 Description = "Dual-pane file manager",
-                ExeFileName = "SpaceCommander.exe",
-                FolderName = "SpaceCommander",
+                ExeFileName = "FileCommander.exe",
+                FolderName = "FileCommander",
                 HotkeyText = "Alt+S",
-                RunValueName = "SpaceCommander",
+                RunValueName = "FileCommander",
                 OriginalFolder = "SpaceCommander"
             },
             new()
@@ -73,11 +73,11 @@ namespace LaunchCommander
             },
             new()
             {
-                Id = "AltSpace",
-                DisplayName = "AltSpace",
+                Id = "DockCommander",
+                DisplayName = "Dock Commander",
                 Description = "Tile launcher",
-                ExeFileName = "AltSpace-framework-dependent-win-x64.exe",
-                FolderName = "AltSpace",
+                ExeFileName = "DockCommander.exe",
+                FolderName = "DockCommander",
                 HotkeyText = "Alt+Space",
                 OriginalFolder = @"AltSpaceCommander\AltSpace"
             },
@@ -105,23 +105,23 @@ namespace LaunchCommander
             },
             new()
             {
-                Id = "ViewCommander",
-                DisplayName = "View Commander",
+                Id = "BitmapCommander",
+                DisplayName = "Bitmap Commander",
                 Description = "Image viewer",
-                ExeFileName = "ViewCommander.exe",
-                FolderName = "ViewCommander",
+                ExeFileName = "BitmapCommander.exe",
+                FolderName = "BitmapCommander",
                 HotkeyText = "Alt+P",
-                RunValueName = "ViewCommander"
+                RunValueName = "BitmapCommander"
             },
             new()
             {
-                Id = "RemoteCommander",
-                DisplayName = "Remote Commander",
+                Id = "NodeCommander",
+                DisplayName = "Node Commander",
                 Description = "Front end for Windows Remote Desktop",
-                ExeFileName = "RemoteCommander.exe",
-                FolderName = "RemoteCommander",
+                ExeFileName = "NodeCommander.exe",
+                FolderName = "NodeCommander",
                 HotkeyText = "Alt+R",
-                RunValueName = "RemoteCommander"
+                RunValueName = "NodeCommander"
             },
             new()
             {

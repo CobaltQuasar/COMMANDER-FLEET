@@ -55,6 +55,18 @@ namespace CommanderCore
             }
         }
 
+        public static void RemoveValue(string valueName)
+        {
+            try
+            {
+                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(RunKeyPath, true);
+                key?.DeleteValue(valueName, false);
+            }
+            catch
+            {
+            }
+        }
+
         public static bool SetEnabled(bool enabled)
         {
             try

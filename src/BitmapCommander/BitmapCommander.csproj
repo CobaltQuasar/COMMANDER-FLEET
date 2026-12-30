@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>BitmapCommander</AssemblyName>
+    <RootNamespace>BitmapCommander</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>Bitmap Commander</Product>
+    <AssemblyTitle>Bitmap Commander</AssemblyTitle>
+    <ApplicationIcon>BitmapCommander.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="BitmapCommander.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommanderCore\CommanderCore.csproj" />
+  </ItemGroup>
+
+</Project>

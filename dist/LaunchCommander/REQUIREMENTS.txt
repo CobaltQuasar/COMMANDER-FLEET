@@ -36,7 +36,7 @@ LAUNCH / SHOW
   visible window (Calc, Clip, ...), its exe is invoked again so the existing
   single instance pops up.
 - Double-clicking a row does the same as its button.
-- Command line: LaunchCommander.exe SpaceCommander
+- Command line: LaunchCommander.exe FileCommander
   opens the list and launches/shows that app.
 - Statuses refresh automatically while the window is open, and with REFRESH.
 
