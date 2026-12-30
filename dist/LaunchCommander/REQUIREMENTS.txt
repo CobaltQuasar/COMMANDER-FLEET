@@ -1,0 +1,72 @@
+LAUNCH COMMANDER - REQUIREMENTS
+===============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- No third-party libraries are used.
+
+WHAT IT IS
+- Launch Commander lives in the system tray and opens a window listing every
+  other Commander app with its running state, so you can start the ones that
+  are not already running (or bring a running one to the front).
+- It starts hidden in the tray. Press Alt+L, double-click the tray icon, or
+  run LaunchCommander.exe again to open the list. Close/Esc hides it again;
+  right-click the tray icon and choose Exit to quit completely.
+
+WHERE IT FINDS THE APPS
+- Launch Commander looks for each app's published exe in this order:
+  1. The already-running app's own executable path.
+  2. The repo publish layout next to Launch Commander:
+     dist\<App>\<App>.exe (build everything with scripts\publish-all.ps1).
+  3. The app's folder in the original per-app archive layout, when present.
+  4. The app's HKCU Run entry, if you enabled "Start with Windows" in it.
+- Keep LaunchCommander.exe in dist\LaunchCommander\ alongside the other
+  apps' dist folders. If an app cannot be found, its LAUNCH button stays
+  disabled and the row shows the expected location.
+
+LAUNCH / SHOW
+- LAUNCH: starts an app that is not running.
+- SHOW: brings a running app to the front. If the app is tray-hidden with no
+  visible window (Calc, Clip, ...), its exe is invoked again so the existing
+  single instance pops up.
+- Double-clicking a row does the same as its button.
+- Command line: LaunchCommander.exe SpaceCommander
+  opens the list and launches/shows that app.
+- Statuses refresh automatically while the window is open, and with REFRESH.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1024 x 720 or larger display recommended.
+- Less than 5 MB free disk space.
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access is required (that is its home).
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\LaunchCommander for settings.
+- Read access to the dist folders / app locations it searches, and to the
+  HKCU Run key. No network access.
+
+USAGE
+- No installation required. Run LaunchCommander.exe.
+- Default global hotkey: Alt+L shows or hides the window.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+- The theme is shared with every Commander app
+  (%APPDATA%\Commander\theme.json) and changes apply everywhere instantly.
+
+KEYBOARD
+- R       : refresh running statuses
+- F12     : settings (theme, Start with Windows, global hotkey)
+- F1      : help
+- Esc     : close settings, or hide to tray
+
+DATA
+- Settings:     %APPDATA%\LaunchCommander\settings.json
+- Shared theme: %APPDATA%\Commander\theme.json

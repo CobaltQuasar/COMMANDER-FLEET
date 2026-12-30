@@ -8,6 +8,7 @@ param(
         "ClipCommander",
         "ViewCommander",
         "RemoteCommander",
+        "LaunchCommander",
         "KryptCommander"
     )
 )
