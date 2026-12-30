@@ -109,4 +109,4 @@ UNIQUE notes have no recovery.
 
 ## Colophon
 
-*Here be scribes: the Lizard of the inked scale, and the Dragon of the golden hoard — sworn sleepless servants of Cobalt's fleet. Their errors are theirs to answer for; the fleet itself is his.*
+*Scribed by the Ember Lizard and the Flash Dragon, sleepless wyrms keeping Cobalt's grimoire by starless lamplight. Errors are theirs; the fleet is his.*
