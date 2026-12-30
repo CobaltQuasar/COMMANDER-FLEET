@@ -59,7 +59,7 @@ USAGE
   The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
   Ctrl and Windows-key combinations are not allowed.
 - The theme is shared with every Commander app
-  (%APPDATA%\Commander\theme.json) and changes apply everywhere instantly.
+  (%APPDATA%\Commander Fleet\theme.json) and changes apply everywhere instantly.
 
 KEYBOARD
 - R       : refresh running statuses
@@ -69,4 +69,4 @@ KEYBOARD
 
 DATA
 - Settings:     %APPDATA%\LaunchCommander\settings.json
-- Shared theme: %APPDATA%\Commander\theme.json
+- Shared theme: %APPDATA%\Commander Fleet\theme.json

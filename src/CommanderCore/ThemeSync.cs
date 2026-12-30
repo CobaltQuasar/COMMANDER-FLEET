@@ -10,7 +10,7 @@ using System.Windows;
 namespace CommanderCore
 {
     /// <summary>
-    /// Shared suite theme preference stored in %APPDATA%\Commander\theme.json.
+    /// Shared suite theme preference stored in %APPDATA%\Commander Fleet\theme.json.
     /// ThemeManager.Initialize resolves through this store (shared file wins,
     /// otherwise the suite default), ThemeManager.SetTheme writes to it, and a
     /// watcher applies changes made by other running Commander apps live.
@@ -22,9 +22,14 @@ namespace CommanderCore
         private static readonly object Gate = new object();
 
         private static readonly string FolderPath =
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Commander");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Commander Fleet");
 
         private static readonly string FilePath = Path.Combine(FolderPath, "theme.json");
+
+        private static readonly string LegacyFolderPath =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Commander");
+
+        private static readonly string LegacyFilePath = Path.Combine(LegacyFolderPath, "theme.json");
 
         private static FileSystemWatcher? _watcher;
         private static string? _lastWrittenId;
@@ -39,6 +44,13 @@ namespace CommanderCore
             if (TryReadShared(out string sharedId))
             {
                 return sharedId;
+            }
+
+            // Migrate the pre-fleet location (%APPDATA%\Commander\theme.json).
+            if (TryReadFrom(LegacyFilePath, out string legacyId))
+            {
+                Save(legacyId);
+                return legacyId;
             }
 
             // First run after theme sync was introduced: the suite default
@@ -170,16 +182,21 @@ namespace CommanderCore
 
         private static bool TryReadShared(out string id)
         {
+            return TryReadFrom(FilePath, out id);
+        }
+
+        private static bool TryReadFrom(string path, out string id)
+        {
             id = string.Empty;
             try
             {
-                if (!File.Exists(FilePath))
+                if (!File.Exists(path))
                 {
                     return false;
                 }
 
                 SharedThemeFile? data =
-                    JsonSerializer.Deserialize<SharedThemeFile>(File.ReadAllText(FilePath));
+                    JsonSerializer.Deserialize<SharedThemeFile>(File.ReadAllText(path));
                 if (data == null || !IsKnown(data.ThemeId))
                 {
                     return false;

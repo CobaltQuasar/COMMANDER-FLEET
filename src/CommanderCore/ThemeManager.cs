@@ -138,7 +138,7 @@ namespace CommanderCore
 
         public static void Initialize(string? themeId, int opacityStep = 5)
         {
-            // Shared suite preference (%APPDATA%\Commander\theme.json) wins
+            // Shared suite preference (%APPDATA%\Commander Fleet\theme.json) wins
             // over the legacy per-app ThemeId; see ThemeSync.
             Current = ThemePalette.Get(ThemeSync.ResolveThemeId(themeId));
             OpacityStep = Math.Clamp(opacityStep, 0, OpacitySteps.Length - 1);

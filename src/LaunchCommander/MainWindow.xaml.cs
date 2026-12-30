@@ -621,7 +621,7 @@ namespace LaunchCommander
                 "- Statuses refresh automatically while this window is open.\n\n" +
                 "DATA\n" +
                 "- Settings: %APPDATA%\\LaunchCommander\\settings.json\n" +
-                "- Shared theme: %APPDATA%\\Commander\\theme.json";
+                "- Shared theme: %APPDATA%\\Commander Fleet\\theme.json";
 
             BiosDialogs.Help(this, "LAUNCH COMMANDER - HELP", text);
         }

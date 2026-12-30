@@ -76,12 +76,14 @@ dotnet publish src\CalcCommander\CalcCommander.csproj -c Release -r win-x64 --se
 
 - `ThemePalette` / `ThemeManager` - four suite themes (Dark, Dark Blue, BIOS Blue, Light),
   derived brushes, syntax colors, diff and category brushes, opacity steps.
-- `ThemeSync` - shared theme selection in `%APPDATA%\Commander\theme.json`
+- `ThemeSync` - shared theme selection in `%APPDATA%\Commander Fleet\theme.json`
   (Dark Blue default). Changing the theme in any app updates every other
   running Commander app live, and is remembered on next launch.
 - `BiosUI`, `BiosWindow`, `BiosDialogs` — themed custom-chrome dialogs and frames.
 - `FormHelpers` — themed input/button helpers.
-- `StartupManager` — HKCU Run registration; configured per app in each `App.xaml.cs`.
+- `StartupManager` — HKCU Run registration for the apps with a Start with
+  Windows toggle (Dock Commander is overlaid from Launch/an existing session
+  and has no toggle of its own).
 
 Each app keeps its own namespace, icon, data folder, settings schema and
 executable.
@@ -98,7 +100,7 @@ executable.
 - Node Commander: `%APPDATA%\NodeCommander`
 - Launch Commander: `%APPDATA%\LaunchCommander`
 - Krypt Commander: `%APPDATA%\KryptCommander`
-- Shared theme (all apps): `%APPDATA%\Commander\theme.json`
+- Shared theme (all apps): `%APPDATA%\Commander Fleet\theme.json`
 
 ## Krypt Commander notice
 
