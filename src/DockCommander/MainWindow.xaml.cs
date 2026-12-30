@@ -904,6 +904,77 @@ public partial class MainWindow : Window
         {
             _items.Add(TileItem.FromData(d, ResolveIcon(d.Path)));
         }
+
+        EnsureLaunchCommanderTile();
+    }
+
+    private void EnsureLaunchCommanderTile()
+    {
+        try
+        {
+            string? launchPath = ResolveLaunchCommanderPath();
+            if (launchPath == null)
+            {
+                return;
+            }
+
+            bool exists = _items.Any(t =>
+                string.Equals(Path.GetFileName(t.Path), "LaunchCommander.exe", StringComparison.OrdinalIgnoreCase));
+            if (exists)
+            {
+                return;
+            }
+
+            // Column/Row -1 = unplaced; NormalizePlacement assigns the first
+            // free cell when the grid is laid out.
+            _items.Add(new TileItem
+            {
+                Name = "Launch Commander",
+                Path = launchPath,
+                Arguments = "",
+                WorkingDirectory = Path.GetDirectoryName(launchPath) ?? "",
+                Icon = ResolveIcon(launchPath),
+                Column = -1,
+                Row = -1
+            });
+            SaveTiles();
+        }
+        catch
+        {
+        }
+    }
+
+    private static string? ResolveLaunchCommanderPath()
+    {
+        string? current = AppContext.BaseDirectory;
+        for (int depth = 0; current != null && depth < 8; depth++)
+        {
+            string[] candidates =
+            {
+                Path.Combine(current, "dist", "LaunchCommander", "LaunchCommander.exe"),
+                Path.Combine(current, "LaunchCommander", "LaunchCommander.exe"),
+                Path.Combine(current, "..", "LaunchCommander", "LaunchCommander.exe")
+            };
+
+            foreach (string candidate in candidates)
+            {
+                try
+                {
+                    string fullPath = Path.GetFullPath(candidate);
+                    if (File.Exists(fullPath))
+                    {
+                        return fullPath;
+                    }
+                }
+                catch
+                {
+                }
+            }
+
+            current = Directory.GetParent(current)?.FullName;
+        }
+
+        return null;
     }
 
     private void SaveTiles()
