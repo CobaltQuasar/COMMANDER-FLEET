@@ -55,7 +55,7 @@ scripts/
 ## Build
 
 ```powershell
-dotnet build COMMANDER.sln -c Release
+dotnet build COMMANDER-FLEET.sln -c Release
 ```
 
 ## Publish
