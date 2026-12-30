@@ -53,7 +53,9 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         _settings = SettingsStore.Load();
+        _settings.ThemeId = ThemeSync.ResolveThemeId(_settings.ThemeId);
         _palette = ThemePalette.Get(_settings.ThemeId);
+        ThemeManager.Initialize(_settings.ThemeId, _settings.OpacityStep);
 
         ApplyResources();
         BuildThemeButtons();
@@ -61,6 +63,8 @@ public partial class MainWindow : Window
         SetOpacitySlider();
         ApplyOpacity();
         _suppressOpacity = false;
+
+        ThemeManager.Changed += ThemeManager_Changed;
 
         LoadTiles();
 
@@ -183,6 +187,20 @@ public partial class MainWindow : Window
         }
     }
 
+    private void ThemeManager_Changed(object? sender, EventArgs e)
+    {
+        if (ThemeManager.Current.Id == _palette.Id)
+        {
+            return;
+        }
+
+        _settings.ThemeId = ThemeManager.Current.Id;
+        _palette = ThemePalette.Get(_settings.ThemeId);
+        ApplyResources();
+        ApplyOpacity();
+        UpdateThemeSelection();
+    }
+
     private void SelectTheme(string id)
     {
         _settings.ThemeId = id;
@@ -190,6 +208,7 @@ public partial class MainWindow : Window
         ApplyResources();
         ApplyOpacity();
         UpdateThemeSelection();
+        ThemeManager.SetTheme(id);
         SaveSettings();
     }
 

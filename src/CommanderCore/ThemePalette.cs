@@ -91,7 +91,7 @@ namespace CommanderCore
         private static Color Rgb(byte r, byte g, byte b) => Color.FromRgb(r, g, b);
 
         public static ThemePalette Get(string? id) =>
-            All.FirstOrDefault(t => t.Id == id) ?? All[2];
+            All.FirstOrDefault(t => t.Id == id) ?? All[1]; // Dark Blue (suite default)
 
         public static int IndexOf(string? id)
         {
@@ -103,7 +103,7 @@ namespace CommanderCore
                 }
             }
 
-            return 2;
+            return 1; // Dark Blue (suite default)
         }
     }
 }

@@ -6,7 +6,7 @@ namespace SpaceCommander
 {
     public sealed class AppSettings
     {
-        public string ThemeId { get; set; } = "bios";
+        public string ThemeId { get; set; } = "darkblue";
         public bool StartWithWindows { get; set; }
         public int ToggleHotkeyModifiers { get; set; } = 0x0001; // MOD_ALT
         public int ToggleHotkeyKey { get; set; } = 0x53;         // VK_S

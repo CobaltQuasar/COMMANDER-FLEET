@@ -11,7 +11,7 @@ namespace CommanderCore
 
         private static readonly Dictionary<string, Brush> Brushes = new(StringComparer.Ordinal);
 
-        public static ThemePalette Current { get; private set; } = ThemePalette.Get("bios");
+        public static ThemePalette Current { get; private set; } = ThemePalette.Get(ThemeSync.DefaultThemeId);
 
         public static int OpacityStep { get; private set; } = 5;
 
@@ -138,15 +138,41 @@ namespace CommanderCore
 
         public static void Initialize(string? themeId, int opacityStep = 5)
         {
-            Current = ThemePalette.Get(themeId);
+            // Shared suite preference (%APPDATA%\Commander\theme.json) wins
+            // over the legacy per-app ThemeId; see ThemeSync.
+            Current = ThemePalette.Get(ThemeSync.ResolveThemeId(themeId));
             OpacityStep = Math.Clamp(opacityStep, 0, OpacitySteps.Length - 1);
             ApplyResources();
+            ThemeSync.EnsureWatching();
         }
 
         public static void SetTheme(string themeId)
         {
             ThemePalette next = ThemePalette.Get(themeId);
             if (next.Id == Current.Id)
+            {
+                return;
+            }
+
+            Current = next;
+            ApplyResources();
+            ThemeSync.Save(next.Id);
+            Changed?.Invoke(null, EventArgs.Empty);
+        }
+
+        internal static void SetThemeFromSync(string themeId)
+        {
+            ThemePalette? next = null;
+            foreach (ThemePalette palette in ThemePalette.All)
+            {
+                if (palette.Id == themeId)
+                {
+                    next = palette;
+                    break;
+                }
+            }
+
+            if (next == null || next.Id == Current.Id)
             {
                 return;
             }

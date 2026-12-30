@@ -6,7 +6,7 @@ namespace RemoteCommander
 {
     public sealed class AppSettings
     {
-        public string ThemeId { get; set; } = "bios";
+        public string ThemeId { get; set; } = "darkblue";
         public int ToggleHotkeyModifiers { get; set; } = 0x0001; // MOD_ALT
         public int ToggleHotkeyKey { get; set; } = 0x52;         // VK_R
         public bool StartWithWindows { get; set; }
@@ -62,7 +62,7 @@ namespace RemoteCommander
         {
             if (string.IsNullOrWhiteSpace(settings.ThemeId))
             {
-                settings.ThemeId = "bios";
+                settings.ThemeId = "darkblue";
             }
 
             if (settings.ToggleHotkeyKey <= 0 || settings.ToggleHotkeyModifiers == 0)

@@ -6,7 +6,7 @@ namespace GlyphCommander
 {
     public sealed class AppSettings
     {
-        public string ThemeId { get; set; } = "bios";
+        public string ThemeId { get; set; } = "darkblue";
         public int OpacityStep { get; set; } = 4; // 80% default
         public int ToggleHotkeyModifiers { get; set; } = 0x0001; // MOD_ALT
         public int ToggleHotkeyKey { get; set; } = 0x47;         // VK_G

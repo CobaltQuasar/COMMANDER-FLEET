@@ -1,7 +1,7 @@
 # COMMANDER
 
 A Windows desktop utility suite built with .NET 10 / WPF. All apps share the
-Commander visual identity (BIOS Blue default theme, Consolas, square corners)
+Commander visual identity (Dark Blue default theme, Consolas, square corners)
 and tray/hotkey behaviors, while remaining separate executables.
 
 Copyright (c) 2026 Cobalt. All rights reserved. Proprietary; see [LICENSE](LICENSE).
@@ -72,8 +72,11 @@ dotnet publish src\CalcCommander\CalcCommander.csproj -c Release -r win-x64 --se
 
 `src/CommanderCore` contains the code shared by the apps:
 
-- `ThemePalette` / `ThemeManager` — four suite themes (Dark, Dark Blue, BIOS Blue, Light),
+- `ThemePalette` / `ThemeManager` - four suite themes (Dark, Dark Blue, BIOS Blue, Light),
   derived brushes, syntax colors, diff and category brushes, opacity steps.
+- `ThemeSync` - shared theme selection in `%APPDATA%\Commander\theme.json`
+  (Dark Blue default). Changing the theme in any app updates every other
+  running Commander app live, and is remembered on next launch.
 - `BiosUI`, `BiosWindow`, `BiosDialogs` — themed custom-chrome dialogs and frames.
 - `FormHelpers` — themed input/button helpers.
 - `StartupManager` — HKCU Run registration; configured per app in each `App.xaml.cs`.
@@ -92,6 +95,7 @@ executable.
 - View Commander: `%APPDATA%\ViewCommander`
 - Remote Commander: `%APPDATA%\RemoteCommander`
 - Krypt Commander: `%APPDATA%\KryptCommander`
+- Shared theme (all apps): `%APPDATA%\Commander\theme.json`
 
 ## Krypt Commander notice
 

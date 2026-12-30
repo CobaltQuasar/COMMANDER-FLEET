@@ -6,7 +6,7 @@ namespace ViewCommander
 {
     public sealed class AppSettings
     {
-        public string ThemeId { get; set; } = "bios";
+        public string ThemeId { get; set; } = "darkblue";
         public int ToggleHotkeyModifiers { get; set; } = 0x0001; // MOD_ALT
         public int ToggleHotkeyKey { get; set; } = 0x50;         // VK_P
         public bool StartWithWindows { get; set; }
@@ -63,7 +63,7 @@ namespace ViewCommander
         {
             if (string.IsNullOrWhiteSpace(settings.ThemeId))
             {
-                settings.ThemeId = "bios";
+                settings.ThemeId = "darkblue";
             }
 
             settings.SlideshowSeconds = Math.Clamp(settings.SlideshowSeconds, 1, 60);

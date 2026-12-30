@@ -6,7 +6,7 @@ namespace KryptCommander
 {
     public sealed class AppSettings
     {
-        public string ThemeId { get; set; } = "bios";
+        public string ThemeId { get; set; } = "darkblue";
         public int ToggleHotkeyModifiers { get; set; } = 0x0001; // MOD_ALT
         public int ToggleHotkeyKey { get; set; } = 0x58;         // VK_X
         public bool StartWithWindows { get; set; }
